@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nuflix - Apresentação</title>
+    <meta
+      name="description"
+      content="Nuflix - Modern streaming with movies, series, and live TV."
+    />
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/main.css" />
+  </head>
+
+  <body>
+    <!-- Loader Splash -->
+    <div id="loader">
+      <div class="logo">
+        <span class="nu">NU</span><span class="flix">FLIX</span>
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+      <h1 data-anim="zoom-in">Nuflix</h1>
+      <p data-anim="fade-up" data-anim-delay="200">
+        An authorial project I developed to explore performance, UI/UX, and
+        technical challenges of a streaming app across different platforms.
+      </p>
+    </section>
+
+    <!-- Login -->
+    <section>
+      <h2 data-anim="fade-up">Login</h2>
+      <p data-anim="fade-up" data-anim-delay="200">
+        Quick and secure access to your account.
+      </p>
+      <video
+        autoplay
+        muted
+        loop
+        playsinline
+        webkit-playsinline
+        preload="none"
+        data-anim="zoom-in"
+        data-anim-delay="400"
+      >
+        <source
+          src="https://cdn.nuflixapp.com/site_apresentacao/login.mp4"
+          type="video/mp4"
+        />
+        Your browser does not support video.
+      </video>
+
+      <!-- BOTAO MODAL -->
+      <button class="info-btn" id="btn-login-info">⚙️ Technical Details</button>
+
+      <script>
+        document.querySelector("#btn-login-info").dataset.info = `
+    <h3>Login Page</h3>
+    <p>Initially, I implemented the login using credential validation directly within the page's code. However, during testing, I noticed the process took around <strong>50 seconds</strong> to authenticate and grant access to the app.</p>
+    <p>To optimize, I migrated the credentials to <strong>Supabase</strong>. I created user and DNS tables, and the login page started making direct requests to Supabase, retrieving only the necessary data. With this change, login time dropped to approximately <strong>3 to 5 seconds</strong>.</p>
+    <p>Another challenge was related to <strong>TV focus</strong>, which I had to implement manually by mapping keys, since Flutter’s native behavior doesn’t handle it properly.</p>
+  `;
+      </script>
+    </section>
+
+    <!-- Criar Avatar -->
+    <section style="background: #111">
+      <h2 data-anim="fade-right">Create Profile</h2>
+      <p data-anim="fade-right" data-anim-delay="200">
+        Customize the experience with multiple profiles.
+      </p>
+      <video
+        autoplay
+        muted
+        loop
+        playsinline
+        webkit-playsinline
+        preload="none"
+        data-anim="fade-left"
+        data-anim-delay="400"
+      >
+        <source
+          src="https://cdn.nuflixapp.com/site_apresentacao/criar_avatar.mp4"
+          type="video/mp4"
+        />
+        Your browser does not support video.
+      </video>
+
+      <!-- BOTAO MODAL -->
+      <button class="info-btn" id="btn-criar-perfil-info">
+        ⚙️ Technical Details
+      </button>
+
+      <script>
+        document.querySelector("#btn-criar-perfil-info").dataset.info = `
+    <h3>Create Profile Page</h3>
+    <p>At first, I stored all images in a local folder of the project. But since I was already using Supabase elsewhere in the app, I decided to migrate storage to <strong>Supabase Storage</strong> as well.</p>
+    <p>After about two weeks of testing and code adjustments, I noticed the free account had exceeded its plan limit — which was strange since only I was using the app. Upon further research, I discovered that Supabase counts <strong>egress</strong> every time the app downloads files, making it unfeasible to scale using their storage.</p>
+    <p>As a solution, I migrated all media files to <strong>Cloudflare</strong>, configured a <strong>custom domain</strong>, and started serving content through <strong>CDN</strong>, ensuring low cost and stable performance.</p>
+    <p>Additionally, on this screen I also had to implement <strong>manual focus mapping</strong>, since Flutter’s native TV support doesn’t handle this well.</p>
+  `;
+      </script>
+    </section>
+
+    <!-- Perfil -->
+    <section>
+      <h2 data-anim="fade-left">Profile</h2>
+      <p data-anim="fade-left" data-anim-delay="200">
+        Manage your preferences and watch history.
+      </p>
+      <video
+        autoplay
+        muted
+        loop
+        playsinline
+        webkit-playsinline
+        preload="none"
+        data-anim="zoom-in-up"
+        data-anim-delay="400"
+      >
+        <source
+          src="https://cdn.nuflixapp.com/site_apresentacao/perfil_video.mp4"
+          type="video/mp4"
+        />
+        Your browser does not support video.
+      </video>
+
+      <!-- BOTAO MODAL -->
+      <button class="info-btn" id="btn-perfil-info">
+        ⚙️ Technical Details
+      </button>
+
+      <script>
+        document.querySelector("#btn-perfil-info").dataset.info = `
+    <h3>Profile Page</h3>
+    <p>Initially, I stored all images in a local folder of the project. But since I was already using Supabase elsewhere in the app, I decided to migrate storage to <strong>Supabase Storage</strong> as well.</p>
+    <p>After about two weeks of testing and code adjustments, I noticed the free account had exceeded its plan limit — which was strange since only I was using the app. Upon further research, I discovered that Supabase counts <strong>egress</strong> every time the app downloads files, making it unfeasible to scale using their storage.</p>
+    <p>As a solution, I migrated all media files to <strong>Cloudflare</strong>, configured a <strong>custom domain</strong>, and started serving content through <strong>CDN</strong>, ensuring low cost and stable performance.</p>
+    <p>Additionally, on this screen I also had to implement <strong>manual focus mapping</strong>, since Flutter’s native TV support doesn’t handle this well.</p>
+  `;
+      </script>
+    </section>
+
+    <!-- Home -->
+    <section style="background: #111">
+      <h2 data-anim="fade-up">Home</h2>
+      <p data-anim="fade-up" data-anim-delay="200">
+        Dynamic catalog with movies, series, and categories.
+      </p>
+      <video
+        autoplay
+        muted
+        loop
+        playsinline
+        webkit-playsinline
+        preload="none"
+        data-anim="fade-up"
+        data-anim-delay="400"
+      >
+        <source
+          src="https://cdn.nuflixapp.com/site_apresentacao/home_video.mp4"
+          type="video/mp4"
+        />
+        Your browser does not support video.
+      </video>
+
+      <!-- BOTAO MODAL -->
+      <button class="info-btn" id="btn-home-info">⚙️ Technical Details</button>
+
+      <script>
+        document.querySelector("#btn-home-info").dataset.info = `
+    <h3>Home Page</h3>
+    <p>The <strong>Home Page</strong> was undoubtedly one of the most challenging screens to implement. It has two distinct layouts: one for <strong>mobile</strong> and another for <strong>TV</strong>.</p>
+    <p>On mobile, the structure was relatively simple, though I faced some issues loading the movie and series blocks correctly. On TV, however, the difficulties were much greater.</p>
+    <p>First, the blocks didn’t behave the same way as on mobile, which forced me to refactor a large part of the layout. Additionally, integrating the <strong>side menu</strong> with the focus system caused many conflicts. Since TV focus is manually managed via key mapping, opening the side menu conflicted with the home navigation.</p>
+    <p>The solution was to remove the focus control that was isolated in a separate side menu file and integrate it directly into the Home itself. That way, the Home began managing both its own focus and the menu’s focus. This same pattern had to be replicated in every screen using a side menu.</p>
+    <p>Another challenge was displaying the <strong>Top 10</strong> (movies and series, both global and Brazil). I couldn’t integrate this automatically at first, so I manually created a table in <strong>Supabase</strong> to update the rankings. For now, the app makes requests to Supabase and retrieves this data dynamically. The future goal is to integrate with the <strong>TMDB API</strong> to automate ranking updates.</p>
+  `;
+      </script>
+    </section>
+
+    <!-- Menu Home -->
+    <section>
+      <h2 data-anim="fade-right">Home Menu</h2>
+      <p data-anim="fade-right" data-anim-delay="200">
+        Quick navigation between categories and sections.
+      </p>
+      <video
+        autoplay
+        muted
+        loop
+        playsinline
+        webkit-playsinline
+        preload="none"
+        data-anim="fade-left"
+        data-anim-delay="400"
+      >
+        <source
+          src="https://cdn.nuflixapp.com/site_apresentacao/menu_home.mp4"
+          type="video/mp4"
+        />
+        Your browser does not support video.
+      </video>
+
+      <!-- BOTAO MODAL -->
+      <button class="info-btn" id="btn-menu-home-info">
+        ⚙️ Technical Details
+      </button>
+
+      <script>
+        document.querySelector("#btn-menu-home-info").dataset.info = `
+    <h3>Side Menu (Home)</h3>
+    <p>The <strong>side menu</strong> was relatively simple to implement. I basically defined the main routes it should access, and navigation worked without major issues.</p>
+    <p>The main challenges were visual. One example was implementing the <strong>red dot under the icons</strong>, which had to update in real-time as soon as the user selected an option.</p>
+    <p>I also encountered a few isolated issues implementing the <strong>server logout</strong> behavior, which occasionally caused small bugs. However, after some adjustments, I managed to stabilize its behavior.</p>
+  `;
+      </script>
+    </section>
+    <!-- Detalhes Page -->
+    <section style="background: #111">
+      <h2 data-anim="fade-left">Details</h2>
+      <p data-anim="fade-left" data-anim-delay="200">
+        Complete information about movies and series.
+      </p>
+      <video
+        autoplay
+        muted
+        loop
+        playsinline
+        webkit-playsinline
+        preload="none"
+        data-anim="zoom-in"
+        data-anim-delay="400"
+      >
+        <source
+          src="https://cdn.nuflixapp.com/site_apresentacao/detalhes_page.mp4"
+          type="video/mp4"
+        />
+        Your browser does not support video.
+      </video>
+      <!-- BOTAO MODAL -->
+      <button class="info-btn" id="btn-detalhes-info">
+        ⚙️ Technical Details
+      </button>
+
+      <script>
+        document.querySelector("#btn-detalhes-info").dataset.info = `
+    <h3>Details Page</h3>
+    <p>The <strong>Details Page</strong> was one of the most challenging but also one of my favorites to build, mainly because of its visual result. I was genuinely surprised by how beautiful it turned out.</p>
+    <p>The first major issue was the conflict between my <strong>manual focus system</strong> and Flutter’s <strong>automatic focus</strong>. Whenever I applied manual focus, the automatic one interfered, causing inconsistencies. It was on this page that I realized this same problem affected other screens as well. The solution was to completely disable Flutter’s automatic focus and rely solely on my manual focus system — which not only fixed this screen but improved several others too.</p>
+    <p>Another part I really enjoyed implementing was the <strong>background trailer</strong>: when the page opens, after two seconds the trailer starts playing automatically. It’s fetched directly from <strong>TMDB</strong> through a request using the selected movie or series ID.</p>
+    <p>I also implemented the <strong>cast section</strong>, showing real actor photos, their actual names, and respective characters — all fetched via TMDB.</p>
+    <p>In addition, I added a <strong>similar titles</strong> section, which is not yet perfectly accurate (results come a bit mixed), but I plan to improve it later.</p>
+    <p>Another key detail: when the trailer is playing and the user clicks to watch the movie, the trailer is <strong>automatically paused</strong>. When exiting the player (via the back button or “X”), instead of returning to the paused trailer, the screen displays a <strong>background of the selected movie or series</strong>, creating a smoother, bug-free transition.</p>
+  `;
+      </script>
+    </section>
+
+    <!-- Player de Séries -->
+    <section>
+      <h2 data-anim="zoom-in">Series Player</h2>
+      <p data-anim="zoom-in" data-anim-delay="200">
+        Full control of episodes, subtitles, and quick next-episode selection.
+      </p>
+      <video
+        autoplay
+        muted
+        loop
+        playsinline
+        webkit-playsinline
+        preload="none"
+        data-anim="fade-up"
+        data-anim-delay="400"
+      >
+        <source
+          src="https://cdn.nuflixapp.com/site_apresentacao/player_series.mp4"
+          type="video/mp4"
+        />
+        Your browser does not support video.
+      </video>
+
+      <!-- BOTAO MODAL -->
+      <button class="info-btn" id="btn-player-series-info">
+        ⚙️ Technical Details
+      </button>
+
+      <script>
+        document.querySelector("#btn-player-series-info").dataset.info = `
+    <h3>Series Player</h3>
+    <p>Building the <strong>Series Player</strong> was initially quite laborious, as I couldn’t position the buttons exactly how I wanted. The solution was to create my own custom player and integrate it into the app.</p>
+    <p>The best part was designing controls that resemble the <strong>Netflix-style experience</strong>, making navigation feel familiar and intuitive.</p>
+    <p>The button I enjoyed implementing the most was the <strong>Episodes</strong> button. With it, the user doesn’t need to exit the series being watched to switch episodes — it allows quickly rewatching a scene or jumping straight to another episode without returning to the catalog.</p>
+    <p>Besides that, I added other useful controls: <strong>Restart</strong>, <strong>Add to Favorites</strong>, <strong>Next Episode</strong>, and more — all built to make the experience practical and complete.</p>
+  `;
+      </script>
+    </section>
+
+    <!-- Player ao vivo -->
+    <section>
+      <h2 data-anim="fade-right">Live Player</h2>
+      <p data-anim="fade-right" data-anim-delay="200">
+        Live broadcasting with premium quality.
+      </p>
+      <video
+        autoplay
+        muted
+        loop
+        playsinline
+        webkit-playsinline
+        preload="none"
+        data-anim="fade-left"
+        data-anim-delay="400"
+      >
+        <source
+          src="https://cdn.nuflixapp.com/site_apresentacao/player_ao_vivo.mp4"
+          type="video/mp4"
+        />
+        Your browser does not support video.
+      </video>
+
+      <!-- BOTAO MODAL -->
+      <button class="info-btn" id="btn-player-live-info">
+        ⚙️ Technical Details
+      </button>
+
+      <script>
+        document.querySelector("#btn-player-live-info").dataset.info = `
+    <h3>Live Player</h3>
+    <p>The <strong>Live Player</strong> started out very simple, without features like next/previous channel buttons, favorites, or reconnect. Initially functional but bare-bones.</p>
+    <p>Over time, I enhanced it by adding a <strong>bottom overlay bar</strong> on top of the player with new buttons: <strong>Next Channel</strong>, <strong>Previous Channel</strong>, and <strong>Reconnect</strong>. The reconnect button proved especially useful, allowing the user to reload a stream from scratch if it freezes.</p>
+    <p>I also integrated <strong>EPG (Electronic Program Guide)</strong> information, showing current programs with their start and end times. To complement it, I added a <strong>red progress bar</strong> that advances in real time with the program’s duration.</p>
+    <p>Each channel also displays its <strong>name and logo</strong>, making the experience clearer and visually appealing. The result is a more complete, modern, and refined live player.</p>
+  `;
+      </script>
+    </section>
+
+    <!-- Lista de canais -->
+    <section>
+      <h2 data-anim="fade-up">Channel List</h2>
+      <p data-anim="fade-up" data-anim-delay="200">
+        Intuitive organization with preview mini-player.
+      </p>
+      <video
+        autoplay
+        muted
+        loop
+        playsinline
+        webkit-playsinline
+        preload="none"
+        data-anim="fade-up"
+        data-anim-delay="400"
+      >
+        <source
+          src="https://cdn.nuflixapp.com/site_apresentacao/lista_canais_mini_player_preview.mp4"
+          type="video/mp4"
+        />
+        Your browser does not support video.
+      </video>
+
+      <!-- BOTAO MODAL -->
+      <button class="info-btn" id="btn-lista-canais-info">
+        ⚙️ Technical Details
+      </button>
+
+      <script>
+        document.querySelector("#btn-lista-canais-info").dataset.info = `
+    <h3>Channel List</h3>
+    <p>The <strong>Channel List</strong> was a relatively straightforward page to develop. It features distinct layouts for <strong>mobile</strong> and <strong>TV</strong>, but both were implemented smoothly, including focus and navigation.</p>
+    <p>This screen also integrates the <strong>EPG (Electronic Program Guide)</strong>, displaying program information for each channel. On TV, I implemented three layout modes: <strong>grid</strong>, <strong>list</strong>, and <strong>mini-player</strong>.</p>
+    <p>The <strong>mini-player mode</strong> is the most used: clicking a channel opens a screen combining a small live preview with the program guide, allowing users to keep watching while browsing easily.</p>
+    <p>Overall, it was a clean and straightforward screen to build, with no major complications.</p>
+  `;
+      </script>
+    </section>
+
+    <!-- Call to action (Apresentação Profissional) -->
+    <section style="background: linear-gradient(135deg, #111, #000)">
+      <h2 data-anim="zoom-in">Interested in learning more?</h2>
+      <p data-anim="fade-up" data-anim-delay="200">
+        This project was developed as part of my portfolio, demonstrating real
+        UI/UX challenges, integrations, and architecture for streaming
+        applications.
+      </p>
+      <a
+        href="https://www.linkedin.com/in/yuri-nunes-449994232/"
+        target="_blank"
+        class="cta-btn"
+        data-anim="zoom-in"
+        data-anim-delay="400"
+      >
+        📩 Get in touch
+      </a>
+    </section>
+
+    <footer>
+      <p>© 2025 Nuflix — Developed by Yuri Nunes</p>
+    </footer>
+
+    <script src="js/scroll-anim.js"></script>
+  </body>
+</html>

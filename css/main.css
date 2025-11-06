@@ -1,0 +1,420 @@
+/* ===== Base ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #000;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* ===== Seções (scroll storytelling) ===== */
+section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 60px 20px;
+  overflow: hidden;
+
+  /* estado inicial: fora do centro, começa mais translúcido e levemente deslocado */
+  opacity: 0;
+  transform: translateY(60px);
+  will-change: opacity, transform;
+}
+
+section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    rgba(229, 9, 20, 0.08),
+    transparent 70%
+  );
+  z-index: 0;
+}
+
+section h1,
+section h2,
+section p,
+section img {
+  position: relative;
+  z-index: 1;
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(180deg, #000 0%, #111 100%);
+}
+
+.hero h1 {
+  font-size: 4rem;
+  color: #e50914;
+  margin-bottom: 20px;
+  letter-spacing: -2px;
+}
+
+.hero p {
+  font-size: 1.5rem;
+  color: #aaa;
+  max-width: 800px;
+}
+
+/* Títulos/Texto */
+h2 {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  letter-spacing: -1px;
+}
+
+p {
+  font-size: 1.3rem;
+  max-width: 700px;
+  margin-bottom: 30px;
+  line-height: 1.7;
+  color: #bbb;
+}
+
+/* Imagens */
+img {
+  max-width: 55%;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+  transition: transform 0.6s ease, filter 0.6s ease;
+}
+
+img:hover {
+  transform: scale(1.08) rotate(-1deg);
+  filter: brightness(1.1);
+}
+
+/* Vídeos */
+video {
+  max-width: 55%;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+  transition: transform 0.6s ease, filter 0.6s ease;
+}
+
+video:hover {
+  transform: scale(1.02);
+  filter: brightness(1.05);
+}
+
+/* CTA */
+.cta-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 14px 32px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #fff;
+  background: linear-gradient(135deg, #e50914, #b20710);
+  border-radius: 8px;
+  text-decoration: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cta-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(229, 9, 20, 0.5);
+}
+
+footer {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+  font-size: 0.9rem;
+  background: #000;
+}
+
+/* ===== Animações infinitas por elemento (substitui AOS) ===== */
+/* Uso: data-anim="fade-up" / "fade-left" / "fade-right" / "zoom-in" / "zoom-in-up" */
+[data-anim] {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity var(--anim-dur, 0.6s) ease,
+    transform var(--anim-dur, 0.6s) ease;
+  will-change: opacity, transform;
+}
+
+/* visível (quando entra no viewport) */
+[data-anim].visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* variantes */
+[data-anim="fade-left"] {
+  transform: translateX(-40px);
+}
+
+[data-anim="fade-right"] {
+  transform: translateX(40px);
+}
+
+[data-anim="zoom-in"] {
+  transform: scale(0.85);
+}
+
+[data-anim="zoom-in"].visible {
+  transform: scale(1);
+}
+
+[data-anim="zoom-in-up"] {
+  transform: translateY(20px) scale(0.9);
+}
+
+[data-anim="zoom-in-up"].visible {
+  transform: translateY(0) scale(1);
+}
+
+/* delays por atributo: data-anim-delay="200" (ms) — aplicado via JS */
+
+/* ===== Responsividade ===== */
+@media (max-width: 1024px) {
+  h1 {
+    font-size: 3rem;
+  }
+
+  h2 {
+    font-size: 2.2rem;
+  }
+
+  p {
+    font-size: 1.1rem;
+  }
+
+  img,
+  video {
+    max-width: 75%;
+  }
+}
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2.5rem;
+  }
+
+  h2 {
+    font-size: 2rem;
+  }
+
+  p {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  img,
+  video {
+    max-width: 90%;
+  }
+
+  section {
+    padding: 40px 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+  }
+
+  p {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  /* imagens e vídeos ocupam praticamente toda a largura, mas sem encostar */
+  img,
+  video {
+    max-width: 95%;
+    border-radius: 14px;
+  }
+
+  section {
+    padding: 25px 12px;
+  }
+}
+
+/* ===== Acessibilidade: reduzir movimento ===== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  section,
+  [data-anim] {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* ===== Loader Splash ===== */
+#loader {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #000 0%, #111 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+#loader .logo {
+  font-family: "Inter", sans-serif;
+  font-size: 4rem;
+  /* desktop padrão */
+  font-weight: 700;
+  letter-spacing: -2px;
+  position: relative;
+  overflow: hidden;
+}
+
+#loader .nu {
+  color: #e50914;
+}
+
+#loader .flix {
+  color: #fff;
+}
+
+/* Brilho animado */
+#loader .logo::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  animation: shine 2s infinite;
+}
+
+@keyframes shine {
+  100% {
+    left: 125%;
+  }
+}
+
+/* ===== Loader Responsivo ===== */
+@media (max-width: 768px) {
+  #loader .logo {
+    font-size: 2.5rem;
+    /* menor em tablets e celulares médios */
+    letter-spacing: -1px;
+  }
+
+  #loader .logo::after {
+    animation-duration: 2.5s;
+    /* brilho mais suave */
+  }
+}
+
+@media (max-width: 480px) {
+  #loader .logo {
+    font-size: 2rem;
+    /* ainda menor em celulares pequenos */
+    letter-spacing: -0.5px;
+  }
+
+  #loader .logo::after {
+    animation-duration: 3s;
+    /* brilho mais lento em telas pequenas */
+  }
+}
+
+/* ===== Botão Info ===== */
+.info-btn {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  /* espaço entre emoji e texto */
+
+  background: rgba(46, 9, 229, 0.9);
+  color: #fff;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+  /* impede quebra de linha */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: background 0.3s ease;
+}
+
+.info-btn:hover {
+  background: rgba(229, 9, 20, 1);
+}
+
+/* ===== Modal Info ===== */
+#infoModal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 9999;
+}
+
+#infoModal .modal-content {
+  background: #111;
+  color: #fff;
+  padding: 20px 30px;
+  border-radius: 10px;
+  max-width: 500px;
+  /* largura máxima */
+  max-height: 70vh;
+  /* altura máxima: 70% da tela */
+  overflow-y: auto;
+  /* scroll vertical automático */
+  text-align: left;
+  /* melhor leitura para textos grandes */
+  line-height: 1.6;
+  /* mais espaçamento entre linhas */
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+  position: relative;
+}
+
+#infoModal .close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 22px;
+  cursor: pointer;
+  color: #aaa;
+}
+
+#infoModal .close:hover {
+  color: #fff;
+}
